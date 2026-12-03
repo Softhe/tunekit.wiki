@@ -1,19 +1,22 @@
 **[[Home]]**
 
-**Graphics fixes**
-- [[Disable MPO]]
-- [[Overlay minimum FPS]]
-- [[Disable hardware overlays]]
-- [[Hardware-accelerated GPU scheduling]]
-- [[TDR delay]]
-- [[TDR level]]
-- [[Force fullscreen direct flip]]
-- [[Optimizations for windowed games]]
+**GPU**
+- [[Overview]]
+- [[Graphics fixes]]
+- [[AMD driver]]
 
-**AMD driver**
-- [[ULPS]]
-- [[Shader cache]]
-- [[Direct3D driver selection]]
+**System**
+- [[Interrupts]]
+- [[Displays]]
+- [[Power plans]]
+- [[CPU scheduling]]
+
+**Programs**
+- [[Process priorities]]
+- [[Compatibility]]
+
+**Performance**
+- [[Memory]]
 
 **Help**
 - [[Troubleshooting]]

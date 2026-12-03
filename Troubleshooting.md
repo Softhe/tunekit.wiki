@@ -1,50 +1,43 @@
-Work through these steps in order. Test after each one, so you know which change fixed the problem.
+Start at the top and test after each step, so you know which change helped.
 
-## 1. Clean up drivers and firmware
+## 1. Start from a clean driver
 
-1. Update the motherboard BIOS.
-2. Reset CMOS, from the BIOS menu or by removing the motherboard battery for 15 to 20 seconds with the power cable unplugged. Turn XMP, EXPO or DOCP back on afterwards.
-3. Run [Display Driver Uninstaller (DDU)](https://www.wagnardsoft.com/) in Safe Mode to remove the old graphics driver.
-4. Install the latest chipset driver from the motherboard maker, then the latest graphics driver. For NVIDIA, [NVCleanstall](https://www.techpowerup.com/nvcleanstall/) installs the driver without the extra components. For AMD and Intel, use the button on the Overview page.
+1. Update the motherboard BIOS and the chipset driver from the motherboard maker.
+2. Remove the old graphics driver with [Display Driver Uninstaller](https://www.wagnardsoft.com/) in Safe Mode.
+3. Install the current graphics driver. On NVIDIA, **Get latest NVIDIA drivers** on [[Overview]] opens NVCleanstall, which installs the driver without the extra components.
+4. Remove any GPU or CPU overclock or undervolt while you test.
 
-## 2. Apply the main fixes
+## 2. Find your symptom
 
-1. On Graphics fixes, turn on [[Disable MPO]].
-2. AMD cards up to the RX 7000 series: on AMD driver, turn [[ULPS]] off if you see black screens or wake problems. Never turn ULPS off on RX 9000 series cards.
-3. Restart Windows.
-
-## 3. Match the symptom
-
-| Symptom | What to try |
+| Symptom | Try, in this order |
 |---|---|
-| "Display driver stopped responding and has recovered" | [[TDR delay]], and set [[TDR level]] to Windows default |
-| Frame drops while an overlay, OBS or capture tool runs | [[Hardware-accelerated GPU scheduling]] off |
-| Game stuck at 60 FPS while an overlay shows | [[Overlay minimum FPS]] |
-| Good average FPS but uneven frame times (AMD) | [[Shader cache]] set to Always on |
-| Windowed or borderless DX11 game stutters or tears | [[Optimizations for windowed games]] off |
-| Crashes or rendering errors in one DX9 or DX11 game (AMD) | [[Direct3D driver selection]] |
-| Still flickering or stuttering after all of the above | [[Disable hardware overlays]], as a last resort |
+| Flicker, brief black screens, stutter on alt-tab | [Disable multi-plane overlay (MPO)](Graphics-fixes#disable-multi-plane-overlay-mpo), then [Disable hardware overlays entirely](Graphics-fixes#disable-hardware-overlays-entirely) |
+| "Display driver stopped responding and has recovered" | [Extend GPU timeout (TDR delay)](Graphics-fixes#extend-gpu-timeout-tdr-delay), and set [GPU timeout detection level](Graphics-fixes#gpu-timeout-detection-level) to Windows default |
+| 60 FPS cap or frame drops while an overlay shows | [Remove overlay minimum FPS](Graphics-fixes#remove-overlay-minimum-fps) |
+| Frame drops while OBS or a capture tool runs | [Disable hardware-accelerated GPU scheduling](Graphics-fixes#disable-hardware-accelerated-gpu-scheduling) |
+| Windowed or borderless DX11 game stutters or tears | [Disable optimizations for windowed games](Graphics-fixes#disable-optimizations-for-windowed-games) |
+| Uneven frame times in fullscreen | [Force fullscreen direct flip](Graphics-fixes#force-fullscreen-direct-flip) |
+| AMD: black screen after sleep, or a monitor doesn't wake | [Ultra Low Power State (ULPS)](AMD-driver#ultra-low-power-state-ulps) off, except on RX 9000 series |
+| AMD: stutter after a driver update | [Shader cache mode](AMD-driver#shader-cache-mode) set to Always on |
+| AMD: one DX9 or DX11 game crashes or renders wrong | [Direct3D driver selection](AMD-driver#direct3d-driver-selection) |
+| Audio crackle, dropouts or audio-related blue screens | MSI on for the HD Audio controller, on [[Interrupts]] |
+| Hitches in games when memory is nearly full | Purge the standby list on [[Memory]], or bind the hotkey |
+| USB mouse, headset or controller drops out | USB selective suspend off, on [[Power plans]] |
 
-## 4. Flicker on AMD with MPO already off
+Restart Windows after each change that has a **restart** badge.
 
-FreeSync can cause flicker on some monitors.
+## 3. Check what TuneKit sees
 
-1. Turn FreeSync off in the monitor's on-screen menu.
-2. In AMD Software, open **Settings > Display** and turn **AMD FreeSync** off for every display.
-3. If the flicker stops, try a certified DisplayPort or HDMI 2.1 cable before you turn FreeSync back on.
+- [[Overview]] shows a red **Problem code** badge when Device Manager reports the GPU as not working. Fix that first, usually by reinstalling the driver.
+- [[Displays]] shows whether the driver still offers overlay planes after you disabled MPO.
+- A row marked **unreadable** means TuneKit couldn't read the value. Another program may hold the key, or security software may block access.
 
-## 5. Windows settings to test
+## 4. Undo a change
 
-Turn these off one at a time:
+- Graphics fixes and AMD settings: turn the setting off, or choose its default, then restart.
+- Interrupts, CPU scheduling, process priorities and compatibility: run the `.reg` or `.bat` export you made before the change.
+- If Windows doesn't boot after an interrupt or CPU scheduling change, start in Safe Mode and run the export, or use a restore point.
 
-- Variable refresh rate, in **Settings > System > Display > Graphics**.
-- Game Mode, in **Settings > Gaming > Game Mode**.
-- Background recording, in **Settings > Gaming > Captures**.
+## 5. Report a problem
 
-## 6. Stutter at high refresh rates
-
-With several monitors at 240 Hz or more, lower the refresh rate of every monitor to 120 or 144 Hz in **Settings > System > Display > Advanced display**. If the stutter stops, raise one monitor at a time to find the limit.
-
-## Report a problem
-
-If TuneKit shows an error or a wrong value, [open an issue](https://github.com/Softhe/tunekit/issues). Include your GPU, driver version, Windows version and the text of the error.
+[Open an issue](https://github.com/Softhe/tunekit/issues) with your GPU, driver version, Windows version and the exact error text. If TuneKit crashed, attach `%LOCALAPPDATA%\TuneKit\crash.log`.

@@ -31,4 +31,6 @@ Lowering background programs, such as a backup tool or a browser, is usually saf
 
 ## Export
 
-**Export** saves the list as a `.reg` file or `.bat` script that restores it exactly.
+**Export** saves the list as a `.reg` file or `.bat` script. Running it writes back the priorities of every program that was listed at export time.
+
+It doesn't remove programs you added after the export. Remove those with **Remove** in their row.

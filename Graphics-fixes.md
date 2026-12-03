@@ -23,7 +23,7 @@ Limits DWM to one plane, so windows and video no longer use extra overlay planes
 
 Video playback and windowed games then use a little more GPU time, and laptops lose some battery life during video.
 
-After the restart, the [[Displays]] page shows **No overlay planes** for each output.
+To check it, look for **Applied** next to this fix on [[Overview]]. After the restart, repeat what caused the flicker or stutter. The plane count on [[Displays]] comes from the driver, and it can stay above one after this fix, because the fix changes what DWM uses, not what the driver offers.
 
 ### Remove overlay minimum FPS
 
@@ -69,11 +69,11 @@ NVIDIA DLSS Frame Generation needs HAGS, so games grey out that option while HAG
 | Registry | `HKLM\SYSTEM\CurrentControlSet\Control\GraphicsDrivers`, `TdrDelay` = `10` |
 | Applies | After a restart |
 
-When the GPU doesn't finish a piece of work in time, Windows resets the graphics driver. This is timeout detection and recovery (TDR). The screen goes black for a moment, and Windows may report "Display driver stopped responding and has recovered". The default limit is 2 seconds. This fix raises it to 10.
+The Windows GPU scheduler regularly asks the GPU to pause its current work so other work can run. If the GPU doesn't respond within `TdrDelay` seconds, Windows resets the graphics driver. This is timeout detection and recovery (TDR). The screen goes black for a moment, and Windows may report "Display driver stopped responding and has recovered". The default is 2 seconds. This fix raises it to 10.
 
-Try it when games crash with a device-removed or device-hung error, or when long rendering or compute jobs get reset.
+Microsoft says to change the TDR registry values only for targeted testing or debugging. Treat this as a test, not a permanent fix. Try it only after a clean driver install and with overclocks and undervolts removed. It is mainly useful when long rendering or compute jobs get reset.
 
-A longer limit doesn't help a GPU that is actually hung. If an overclock, an undervolt or a failing card causes the hang, the reset still comes, only later. Remove overclocks first.
+A longer delay doesn't help a GPU that is actually hung. If an overclock, an undervolt, a driver bug or a failing card causes the hang, the reset still comes, only later. If the delay doesn't stop the resets, turn the fix off again.
 
 ### GPU timeout detection level
 
@@ -94,7 +94,7 @@ What Windows does once it detects a GPU timeout.
 
 Leave it on **Windows default** unless you need a crash dump of a timeout. If the row shows **unrecognised value**, or anything other than the default, another tool set it. Choose **Windows default** to remove it.
 
-Microsoft documents both TDR values in [TDR registry keys](https://learn.microsoft.com/windows-hardware/drivers/display/tdr-registry-keys).
+Microsoft documents both TDR values, and the advice to change them only for testing, in [TDR registry keys](https://learn.microsoft.com/windows-hardware/drivers/display/tdr-registry-keys).
 
 ## Games
 

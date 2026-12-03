@@ -27,9 +27,9 @@ Message-signaled interrupts (MSI) let a device signal the CPU by writing to memo
 |---|---|
 | Registry | `MessageSignaledInterruptProperties\MSISupported`: `1` on, `0` off |
 
-TuneKit offers **On** only for devices that report MSI support. If a device that supports only line-based interrupts already has MSI on, the row shows **On (unsupported)** so you can turn it off.
+TuneKit hides **On** only for devices that Windows reports as supporting line-based interrupts alone. When Windows reports nothing about a device's interrupt support, TuneKit still offers **On**, so an available **On** doesn't prove the device supports MSI. The text under the device name shows what Windows reported, such as `Line, MSI`. A dash means Windows reported nothing. If a line-based-only device already has MSI on, the row shows **On (unsupported)** so you can turn it off.
 
-Turning on MSI for an HD Audio controller is a common fix for audio crackle, latency spikes and audio-related blue screens.
+Turning on MSI for an HD Audio controller is a common fix for audio crackle, latency spikes and audio-related blue screens. Export first, and turn it on only when the text under the device name lists MSI.
 
 ### Message limit
 
@@ -77,4 +77,6 @@ A common use is to move the GPU's or network adapter's interrupts off CPU 0, whi
 
 ## Export
 
-**Export** saves every device's current settings. Running the file restores the exact state at export time, including deleting keys that didn't exist then.
+**Export** saves every device's MSI, message limit, priority, policy and affinity values. Running the file writes those values back, and deletes the values that weren't set at export time.
+
+If a device's `Affinity Policy` or `MessageSignaledInterruptProperties` key didn't exist at export time, running the file deletes the whole key. Any values a driver or another tool added to that key since then are deleted with it.

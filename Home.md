@@ -29,5 +29,5 @@ When something is still wrong, see [[Troubleshooting]].
 ## Before you change anything
 
 - Change one thing at a time, then test the game or program that had the problem.
-- On Interrupts, CPU scheduling, Process priorities and Compatibility, use **Export** in the page header first. It saves the current state as a `.reg` file or a `.bat` script that puts it back.
+- On Interrupts, CPU scheduling, Process priorities and Compatibility, use **Export** in the page header first. It saves the current settings as a `.reg` file or a `.bat` script that writes them back. Each page's Export section says what running the file does and doesn't undo.
 - A system restore point covers the settings on the other pages.

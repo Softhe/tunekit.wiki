@@ -37,4 +37,6 @@ TuneKit keeps flags it doesn't show, such as flags other tools set, and lists th
 
 ## Export
 
-**Export** saves all entries as a `.reg` file or `.bat` script that restores them exactly.
+**Export** saves all entries as a `.reg` file or `.bat` script. Running it writes back the options of every program that was listed at export time.
+
+It doesn't remove programs you added after the export. Remove those with **Remove** on their card.

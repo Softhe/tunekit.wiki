@@ -4,6 +4,19 @@ The driver keeps a profile for each installed AMD adapter under `HKLM\SYSTEM\Cur
 
 A driver update or clean install resets these settings. Check this page again after you update the driver.
 
+TuneKit's AMD page hasn't been tested on AMD hardware yet. If something on it behaves differently from this page, please [open an issue](https://github.com/Softhe/tunekit/issues).
+
+## Undoing a change
+
+| Setting | How to undo it |
+|---|---|
+| ULPS | Turn the switch back to where it was. ULPS is on by default, so if you turned it off, turn it on again. Restart. |
+| Shader cache mode | Choose **AMD optimized**, the driver default, or the mode you had before. Restart. |
+| Direct3D driver selection | Choose the combination you wrote down before you changed it. On GCN cards, that is **Regular DX9 + Regular DX11**. |
+| Legacy RadeonSettings.exe | Rename `RadeonSettings.exe.bak` back to `RadeonSettings.exe`. |
+
+A clean driver install also resets all of them.
+
 ## Legacy RadeonSettings.exe
 
 An old `RadeonSettings.exe` from a driver before Adrenalin can sit next to `RadeonSoftware.exe`. It overwrites the driver's registry values, including the settings on this page. When TuneKit finds one, it shows a notice and a **Disable legacy RadeonSettings.exe** button. The button closes the old program and renames it to `RadeonSettings.exe.bak`. Rename it back to undo this.
@@ -50,7 +63,9 @@ The driver stores compiled shaders on disk so games don't compile them again eac
 - To clear a cache you think is corrupt, choose **Off**, restart, start the game once, then choose **Always on** or **AMD optimized** again.
 - Don't leave it on **Off**. Loading takes longer and stutter gets worse.
 
-TuneKit keeps the value in the format the driver uses, binary or text. If it can't write every profile, it puts back the ones it already changed. **unrecognised value** means another tool wrote something TuneKit doesn't know. Choosing a mode replaces it.
+TuneKit keeps the value in the format the driver uses, binary or text. If it can't write every profile, it tries to put back the ones it already changed, and the error says whether that worked. "nothing was changed" means every profile has its old value. "some profiles could not be set back and may differ" means the profiles now have different modes. Choose a mode again, or reinstall the driver.
+
+**unrecognised value** means another tool wrote something TuneKit doesn't know. Choosing a mode replaces it.
 
 ## Direct3D driver selection
 
